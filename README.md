@@ -1,70 +1,273 @@
-# Getting Started with Create React App
+# Ex04 – Simple Calculator Using React.js
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Date: 14-03-2026
 
-## Available Scripts
+## Name:
+## Reg No:
 
-In the project directory, you can run:
+## AIM
 
-### `npm start`
+To develop a Simple Calculator using React.js with a clean and responsive design, ensuring a smooth user experience across different screen sizes.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## ALGORITHM
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### STEP 1
+Create a React application.
 
-### `npm test`
+### STEP 2
+Open the terminal and execute the following commands:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `npx create-react-app simple-calculator`
+- `cd simple-calculator`
+- `npm start`
 
-### `npm run build`
+### STEP 3
+Inside the `src/` folder, create a new file named `Calculator.js` and define the basic structure of the calculator.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### STEP 4
+Design the user interface with a display screen, number buttons (0–9), arithmetic operators (+, -, *, /), clear (C), decimal (.) and equal (=) buttons.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### STEP 5
+Create a new file named `Calculator.css` inside the `src/` folder and add the required styling.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### STEP 6
+Open `src/App.js` and modify it to import and render the Calculator component.
 
-### `npm run eject`
+### STEP 7
+Start the development server using `npm start`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### STEP 8
+Open `http://localhost:3000/` in the browser to view the application.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### STEP 9
+Test the calculator by entering numbers and performing arithmetic operations.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### STEP 10
+Fix styling issues and refine the layout to ensure a responsive user interface.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### STEP 11
+Deploy the website.
 
-## Learn More
+### STEP 12
+Upload the project to GitHub for version control and sharing. Deploy using GitHub Pages for free hosting if required.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## PROGRAM
+### Calculator.js
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+import React, { useState } from "react";
+import "./Calculator.css";
 
-### Code Splitting
+function Calculator() {
+  const [display, setDisplay] = useState("0");
+  const [previous, setPrevious] = useState(null);
+  const [operator, setOperator] = useState(null);
+  const [newNumber, setNewNumber] = useState(false);
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+  const handleNumber = (value) => {
+    if (newNumber) {
+      setDisplay(value);
+      setNewNumber(false);
+    } else {
+      setDisplay(display === "0" ? value : display + value);
+    }
+  };
 
-### Analyzing the Bundle Size
+  const handleOperator = (op) => {
+    setPrevious(parseFloat(display));
+    setOperator(op);
+    setNewNumber(true);
+  };
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+  const calculate = () => {
+    if (previous === null || operator === null) return;
 
-### Making a Progressive Web App
+    const current = parseFloat(display);
+    let result;
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+    switch (operator) {
+      case "+":
+        result = previous + current;
+        break;
+      case "-":
+        result = previous - current;
+        break;
+      case "*":
+        result = previous * current;
+        break;
+      case "/":
+        result = current !== 0 ? previous / current : "Error";
+        break;
+      default:
+        return;
+    }
 
-### Advanced Configuration
+    setDisplay(String(result));
+    setPrevious(null);
+    setOperator(null);
+    setNewNumber(true);
+  };
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+  const clear = () => {
+    setDisplay("0");
+    setPrevious(null);
+    setOperator(null);
+    setNewNumber(false);
+  };
 
-### Deployment
+  const handleDecimal = () => {
+    if (newNumber) {
+      setDisplay("0.");
+      setNewNumber(false);
+    } else if (!display.includes(".")) {
+      setDisplay(display + ".");
+    }
+  };
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+  return (
+    <div className="calculator-container">
+      <div className="calculator">
+        <h2>Calculator</h2>
 
-### `npm run build` fails to minify
+        <div className="display">{display}</div>
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+        <div className="buttons">
+          <button className="clear" onClick={clear}>C</button>
+          <button onClick={() => handleOperator("/")}>/</button>
+          <button onClick={() => handleOperator("*")}>*</button>
+          <button onClick={() => handleOperator("-")}>-</button>
+
+          <button onClick={() => handleNumber("7")}>7</button>
+          <button onClick={() => handleNumber("8")}>8</button>
+          <button onClick={() => handleNumber("9")}>9</button>
+          <button onClick={() => handleOperator("+")}>+</button>
+
+          <button onClick={() => handleNumber("4")}>4</button>
+          <button onClick={() => handleNumber("5")}>5</button>
+          <button onClick={() => handleNumber("6")}>6</button>
+          <button className="equal" onClick={calculate}>=</button>
+
+          <button onClick={() => handleNumber("1")}>1</button>
+          <button onClick={() => handleNumber("2")}>2</button>
+          <button onClick={() => handleNumber("3")}>3</button>
+          <button onClick={handleDecimal}>.</button>
+
+          <button className="zero" onClick={() => handleNumber("0")}>0</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Calculator;
+```
+### Calculator.css
+```
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #e8edf5;
+}
+
+.calculator-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.calculator {
+  width: 320px;
+  padding: 25px;
+  background: #1e293b;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.calculator h2 {
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.display {
+  background: #f8fafc;
+  color: #1e293b;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  text-align: right;
+  font-size: 28px;
+  min-height: 65px;
+  overflow-x: auto;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.buttons button {
+  padding: 17px;
+  border: none;
+  border-radius: 8px;
+  background: #334155;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.buttons button:hover {
+  background: #475569;
+}
+
+.buttons .clear {
+  background: #ef4444;
+}
+
+.buttons .equal {
+  background: #0d9488;
+  grid-row: span 2;
+}
+
+.buttons .zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 400px) {
+  .calculator {
+    width: 90%;
+  }
+}
+```
+### App.js
+```
+import React from "react";
+import Calculator from "./Calculator";
+
+const App = () => {
+  return (
+    <div>
+      <Calculator />
+    </div>
+  );
+};
+
+export default App;
+```
+
+## OUTPUT
+
+![alt text](<src/Screenshot 2026-12-08 100420.png>)
+
+## RESULT
+
+The program for developing a Simple Calculator using React.js was successfully implemented and executed.
